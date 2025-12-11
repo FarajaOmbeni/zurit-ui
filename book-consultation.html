@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Session - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-svg:hover {
+            opacity: 0.6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 8rem 1.5rem 3rem;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Booking Options */
+        .booking-options {
+            padding: 4rem 1.5rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .booking-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .booking-card:hover {
+            border-color: var(--zurit-purple);
+            box-shadow: 0 10px 40px rgba(118, 57, 194, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .booking-card.selected {
+            border-color: var(--zurit-purple);
+            background: var(--light-gray);
+            box-shadow: 0 8px 30px rgba(118, 57, 194, 0.2);
+        }
+
+        .booking-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .booking-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--zurit-purple);
+            text-align: center;
+        }
+
+        .booking-card .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .expectations-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .expectations-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #2d3748;
+        }
+
+        .expectations-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--zurit-purple);
+            font-weight: 700;
+        }
+
+        .booking-card .btn {
+            width: 100%;
+        }
+
+        /* Calendar Section */
+        .calendar-section {
+            padding: 4rem 1.5rem;
+            background: var(--light-gray);
+            display: none;
+        }
+
+        .calendar-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calendar-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calendar-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .calendar-header p {
+            font-size: 1.125rem;
+            color: #4a5568;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--zurit-purple);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: #5f2d9d;
+        }
+
+        .calendar-embed {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-placeholder {
+            text-align: center;
+        }
+
+        .calendar-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: var(--zurit-purple);
+        }
+
+        .calendar-placeholder h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .calendar-placeholder p {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            color: var(--prosper-coral);
+            font-size: 1.25rem;
+        }
+
+        .feature-text {
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+
+        /* Support Section */
+        .support-section {
+            padding: 4rem 1.5rem;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .support-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .support-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .support-content p {
+            font-size: 1.125rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+
+        .support-options {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .support-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .support-btn.email {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .support-btn.email:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .support-btn.whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .support-btn.whatsapp:hover {
+            background: #20ba5a;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-embed {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-options {
+                flex-direction: column;
+            }
+
+            .support-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="book-consultation.html" class="btn btn-primary">Book Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="book-consultation.html" class="btn btn-primary">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Book a Session With Our Team</h1>
+            <p>Choose the type of session you'd like to book. Our team will confirm and guide you through next steps.</p>
+        </div>
+    </section>
+
+    <!-- Booking Options -->
+    <section class="booking-options" id="booking-options">
+        <div class="container">
+            <div class="options-grid">
+                <!-- Option 1: Training Consultation -->
+                <div class="booking-card" data-booking-type="training">
+                    <div class="booking-icon">🎓</div>
+                    <h3>Training Consultation</h3>
+                    <p class="subtitle">Individuals & Groups</p>
+                    <h4 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--dark-gray);">What to expect:</h4>
+                    <ul class="expectations-list">
+                        <li>Help choosing the right program</li>
+                        <li>Pricing & schedules</li>
+                        <li>Custom training inquiries</li>
+                    </ul>
+                    <button class="btn btn-primary">Book Training Consultation</button>
+                </div>
+
+                <!-- Option 2: Advisory Discovery Call -->
+                <div class="booking-card" data-booking-type="advisory">
+                    <div class="booking-icon">💼</div>
+                    <h3>Advisory Discovery Call</h3>
+                    <p class="subtitle">Institutions / SMEs / Trustees / Chamas</p>
+                    <h4 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--dark-gray);">What to expect:</h4>
+                    <ul class="expectations-list">
+                        <li>Governance or investment queries</li>
+                        <li>Clarifying advisory scope</li>
+                        <li>Determining fit</li>
+                    </ul>
+                    <button class="btn btn-primary">Book Advisory Call</button>
+                </div>
+
+                <!-- Option 3: Corporate / Partnership -->
+                <div class="booking-card" data-booking-type="corporate">
+                    <div class="booking-icon">🤝</div>
+                    <h3>Corporate / Partnership Inquiry</h3>
+                    <p class="subtitle">Organizations & HR Teams</p>
+                    <h4 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--dark-gray);">What to expect:</h4>
+                    <ul class="expectations-list">
+                        <li>Organization-wide trainings</li>
+                        <li>HR partnerships</li>
+                        <li>Offsite planning</li>
+                    </ul>
+                    <button class="btn btn-primary">Book Corporate/Partnership Call</button>
+                </div>
+
+                <!-- Option 4: Book Elizabeth -->
+                <!-- <div class="booking-card" data-booking-type="elizabeth">
+                    <div class="booking-icon">🎤</div>
+                    <h3>Book Elizabeth Nkukuu</h3>
+                    <p class="subtitle">Speaking / Media</p>
+                    <h4 style="font-size: 1.125rem; margin-bottom: 1rem; color: var(--dark-gray);">What to expect:</h4>
+                    <ul class="expectations-list">
+                        <li>Keynotes</li>
+                        <li>Panels</li>
+                        <li>Interviews</li>
+                    </ul>
+                    <button class="btn btn-primary" style="background: var(--prosper-coral);">Request Elizabeth</button>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section" id="calendar-section">
+        <div class="container">
+            <div class="calendar-container">
+                <a href="#booking-options" class="back-button">
+                    ← Back to booking options
+                </a>
+
+                <div class="calendar-header">
+                    <h2 id="calendar-title">Select Your Date & Time</h2>
+                    <p id="calendar-subtitle">Choose a time that works for you</p>
+                </div>
+
+                <div class="calendar-embed">
+                    <div class="calendar-placeholder">
+                        <div class="calendar-icon">📅</div>
+                        <h3>Scheduling System</h3>
+                        <p>This would be a Calendly embed or custom calendar.</p>
+                        <p style="margin-top: 1rem; font-weight: 600;">Current Selection: <span id="selected-type" style="color: var(--zurit-purple);">Training Consultation</span></p>
+
+                        <div class="calendar-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Pick date & time</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Auto timezone detection</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Email confirmation</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span class="feature-text">Add to calendar</span>
+                            </div>
+                        </div>
+
+                        <p style="margin-top: 2rem; color: #718096; font-size: 0.95rem;">
+                            This placeholder will be replaced with Calendly embed code or your custom booking system
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support-section">
+        <div class="container">
+            <div class="support-content">
+                <h3>Don't see a slot that fits you?</h3>
+                <p>Reach out to us directly and we'll find a time that works for you.</p>
+                <div class="support-options">
+                    <a href="mailto:info@zuritconsulting.com" class="support-btn email">
+                        📧 Email Us
+                    </a>
+                    <a href="https://wa.me/254759092412" target="_blank" class="support-btn whatsapp">
+                        💬 Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/zurit-light.svg" alt="Zurit Logo">
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="programs-training.html">Programs</a></li>
+                        <li><a href="advisory.html">Advisory</a></li>
+                        <li><a href="learning-hub.html">Learning Hub</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Booking Card Selection
+        const bookingCards = document.querySelectorAll('.booking-card');
+        const bookingOptions = document.getElementById('booking-options');
+        const calendarSection = document.getElementById('calendar-section');
+        const selectedType = document.getElementById('selected-type');
+        const calendarTitle = document.getElementById('calendar-title');
+        const calendarSubtitle = document.getElementById('calendar-subtitle');
+
+        const bookingTitles = {
+            training: 'Training Consultation',
+            advisory: 'Advisory Discovery Call',
+            corporate: 'Corporate/Partnership Inquiry',
+            elizabeth: 'Book Elizabeth Nkukuu'
+        };
+
+        bookingCards.forEach(card => {
+            card.querySelector('.btn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const bookingType = card.getAttribute('data-booking-type');
+                
+                // Update selected type display
+                selectedType.textContent = bookingTitles[bookingType];
+                
+                // Show calendar section
+                calendarSection.classList.add('active');
+                
+                // Scroll to calendar
+                calendarSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Mark card as selected
+                bookingCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            });
+        });
+
+        // Back Button
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            calendarSection.classList.remove('active');
+            document.getElementById('booking-options').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who We Help - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-family: 'Zilla Slab', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #ff4547;
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 8rem 1.5rem 4rem;
+            background: linear-gradient(135deg, #e6f2ff 0%, #fff5e6 100%);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-silhouettes {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .silhouette {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-family: 'Zilla Slab', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .tab-btn.active {
+            background: var(--zurit-purple);
+            color: var(--white);
+            border-color: var(--zurit-purple);
+        }
+
+        /* Segment Sections */
+        .segment-section {
+            display: none;
+            padding: 5rem 1.5rem;
+        }
+
+        .segment-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .segment-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .segment-hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pain-points {
+            background: var(--light-gray);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .pain-points h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .pain-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .pain-icon {
+            color: var(--prosper-coral);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .solution-section {
+            margin-bottom: 4rem;
+        }
+
+        .solution-section h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .solution-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .solution-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .solution-card:hover {
+            border-color: var(--zurit-purple);
+            box-shadow: 0 10px 30px rgba(118, 57, 194, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .solution-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .solution-card p {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, var(--zurit-purple), #5f2d9d);
+            color: var(--white);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .benefits h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .check-icon {
+            color: var(--prosper-coral);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .testimonial-box {
+            background: var(--light-gray);
+            border-left: 4px solid var(--zurit-purple);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--zurit-purple);
+        }
+
+        .segment-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .comparison-section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .comparison-table {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table th {
+            background: var(--zurit-purple);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: var(--light-gray);
+        }
+
+        .table-price {
+            font-weight: 700;
+            color: var(--zurit-purple);
+            font-size: 1.125rem;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .convergence-visual {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .convergence-line {
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--white);
+            top: 50%;
+            transform-origin: right center;
+        }
+
+        .convergence-line:nth-child(1) {
+            right: 50%;
+            transform: rotate(30deg);
+        }
+
+        .convergence-line:nth-child(2) {
+            right: 50%;
+            transform: rotate(0deg);
+        }
+
+        .convergence-line:nth-child(3) {
+            right: 50%;
+            transform: rotate(-30deg);
+        }
+
+        .convergence-dot {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            top: 50%;
+            right: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .form-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .form-tab {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--white);
+            border-radius: 0.5rem;
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-tab:hover {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .form-tab.active {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .cta-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 1rem;
+            display: none;
+        }
+
+        .cta-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--zurit-purple);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--zurit-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .segment-hero h2 {
+                font-size: 2rem;
+            }
+
+            .solution-cards,
+            .pain-list,
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-navigation {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 1rem;
+                font-size: 0.875rem;
+            }
+
+            .form-tabs {
+                flex-direction: column;
+            }
+
+            .form-tab {
+                width: 100%;
+            }
+
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Home</a>
+                    <a href="who-we-help.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Home</a>
+                <a href="who-we-help.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Everyone deserves to prosper. Here's how we help you get there.</h1>
+            <p>Whether you're a professional, business owner, or trustee, Zurit gives you the structure, clarity, and tools to move from earning to prospering — confidently.</p>
+            
+            <div class="hero-silhouettes">
+                <div class="silhouette">Individual</div>
+                <div class="silhouette">Business</div>
+                <div class="silhouette">Institution</div>
+            </div>
+
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="individuals">Individuals</button>
+                <button class="tab-btn" data-tab="msmes">MSMEs</button>
+                <button class="tab-btn" data-tab="institutions">Institutions</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Segment 1: Individuals & Professionals -->
+    <section class="segment-section active" id="individuals-section">
+        <div class="container">
+            <div class="segment-hero">
+                <h2>Build wealth with clarity, confidence, and purpose.</h2>
+            </div>
+
+            <div class="pain-points">
+                <h3>Sound familiar?</h3>
+                <div class="pain-list">
+                    <div class="pain-item">
+                        <span class="pain-icon">⚖️</span>
+                        <p>"Your investment committee struggles with oversight."</p>
+                    </div>
+                    <div class="pain-item">
+                        <span class="pain-icon">📈</span>
+                        <p>"Performance reports and risk analysis are hard to interpret."</p>
+                    </div>
+                    <div class="pain-item">
+                        <span class="pain-icon">🛡️</span>
+                        <p>"You want a governance structure that ensures accountability and compliance."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-section">
+                <h3>Our Solution</h3>
+                <div class="solution-cards">
+                    <div class="solution-card">
+                        <h4>Strategic Governance & Oversight Program</h4>
+                        <p><strong>KSh 79,000</strong> | 5 Days | Offsite</p>
+                        <p>Equip trustees with tools to interrogate complex portfolios and make informed decisions.</p>
+                    </div>
+                    <div class="solution-card">
+                        <h4>Trustees Investment Solution (TIS)</h4>
+                        <p>Customized advisory and governance policy support. Tailored to your institution's needs.</p>
+                    </div>
+                    <div class="solution-card">
+                        <h4>Corporate Trusteeship</h4>
+                        <p>Independent oversight to strengthen compliance and performance. Professional trustee services.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="benefits">
+                <h3>What You'll Gain</h3>
+                <div class="benefit-grid">
+                    <div class="benefit-item">
+                        <span class="check-icon">✓</span>
+                        <p>Competent, compliant boards</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="check-icon">✓</span>
+                        <p>Tools to monitor and question investments</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="check-icon">✓</span>
+                        <p>Clear accountability and member protection</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-box">
+                <p class="testimonial-text">"After Zurit's offsite, our board meetings became more focused — and our portfolio reviews more effective."</p>
+                <p class="testimonial-author">— Grace K., Pension Trustee, Parastatal Fund</p>
+            </div>
+
+            <div class="segment-ctas">
+                <a href="#program" class="btn btn-primary btn-lg">Book a Trustee Program</a>
+                <a href="#prospectus" class="btn btn-outline btn-lg">Download Training Prospectus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2>Compare Our Programs</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Segment</th>
+                            <th>Recommended Program</th>
+                            <th>Duration</th>
+                            <th>Format</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Individuals</strong></td>
+                            <td>Prosperity Masterclass</td>
+                            <td>5 Weeks</td>
+                            <td>Virtual</td>
+                            <td class="table-price">KSh 15,000</td>
+                            <td><a href="#enroll" class="btn btn-primary">Enroll</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MSMEs</strong></td>
+                            <td>MSME Blueprint Program</td>
+                            <td>2 Days / Custom</td>
+                            <td>Hybrid</td>
+                            <td class="table-price">Custom</td>
+                            <td><a href="#advisory" class="btn btn-secondary">Book Advisory</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Institutions</strong></td>
+                            <td>Strategic Governance & Oversight</td>
+                            <td>5 Days</td>
+                            <td>Offsite</td>
+                            <td class="table-price">KSh 79,000</td>
+                            <td><a href="#reserve" class="btn btn-primary">Reserve Seat</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Let's take the next step toward your prosperity.</h2>
+            <p>Choose the option that fits you — or talk to a Zurit advisor to guide your path.</p>
+
+            <div class="convergence-visual">
+                <div class="convergence-line"></div>
+                <div class="convergence-line"></div>
+                <div class="convergence-line"></div>
+                <div class="convergence-dot"></div>
+            </div>
+
+            <div class="form-tabs">
+                <button class="form-tab active" data-form="enroll">Enroll in a Program</button>
+                <button class="form-tab" data-form="advisory">Book Advisory</button>
+                <button class="form-tab" data-form="call">Request a Call</button>
+            </div>
+
+            <!-- Enroll Form -->
+            <div class="cta-form active" id="enroll-form">
+                <form>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" placeholder="+254 700 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Program *</label>
+                        <select required>
+                            <option value="">Choose a program</option>
+                            <option value="prosperity-masterclass">Prosperity Masterclass (KSh 15,000)</option>
+                            <option value="governance">Strategic Governance & Oversight (KSh 79,000)</option>
+                            <option value="retirement">From Salary to Security (KSh 50,000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Notes</label>
+                        <textarea rows="4" placeholder="Any questions or special requirements?"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Submit & Start My Journey</button>
+                </form>
+            </div>
+
+            <!-- Advisory Form -->
+            <div class="cta-form" id="advisory-form">
+                <form>
+                    <div class="form-group">
+                        <label>Full Name / Organization *</label>
+                        <input type="text" placeholder="Enter name or organization" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" placeholder="+254 700 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Advisory Service *</label>
+                        <select required>
+                            <option value="">Choose advisory service</option>
+                            <option value="business">Business Advisory (MSME)</option>
+                            <option value="investment">Investment Advisory</option>
+                            <option value="governance">Governance & Oversight</option>
+                            <option value="trusteeship">Corporate Trusteeship</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tell us about your needs *</label>
+                        <textarea rows="4" placeholder="Describe your challenge or what you'd like to achieve..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Submit & Start My Journey</button>
+                </form>
+            </div>
+
+            <!-- Call Request Form -->
+            <div class="cta-form" id="call-form">
+                <form>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" placeholder="+254 700 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Best Time to Call *</label>
+                        <select required>
+                            <option value="">Select preferred time</option>
+                            <option value="morning">Morning (9AM - 12PM)</option>
+                            <option value="afternoon">Afternoon (12PM - 3PM)</option>
+                            <option value="evening">Evening (3PM - 6PM)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>I'm interested in: *</label>
+                        <select required>
+                            <option value="">Select your interest</option>
+                            <option value="individual">Individual Training</option>
+                            <option value="business">Business Advisory</option>
+                            <option value="institution">Institutional Programs</option>
+                            <option value="general">General Information</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Comments</label>
+                        <textarea rows="3" placeholder="Anything else we should know?"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Submit & Start My Journey</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-mark" viewBox="0 0 100 100">
+                            <path d="M20 80 L50 20 L50 50 Z" fill="#7639C2"/>
+                            <path d="M50 50 L80 80 L50 80 Z" fill="#FF5B5D"/>
+                        </svg>
+                        <span class="logo-text">Zurit</span>
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#advisory">Advisory</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Tab Navigation for Segments
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const segments = document.querySelectorAll('.segment-section');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and segments
+                tabBtns.forEach(b => b.classList.remove('active'));
+                segments.forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding segment
+                this.classList.add('active');
+                document.getElementById(targetTab + '-section').classList.add('active');
+                
+                // Scroll to segment
+                document.getElementById(targetTab + '-section').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Form Tab Navigation
+        const formTabs = document.querySelectorAll('.form-tab');
+        const forms = document.querySelectorAll('.cta-form');
+
+        formTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetForm = this.getAttribute('data-form');
+                
+                // Remove active class from all tabs and forms
+                formTabs.forEach(t => t.classList.remove('active'));
+                forms.forEach(f => f.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding form
+                this.classList.add('active');
+                document.getElementById(targetForm + '-form').classList.add('active');
+            });
+        });
+
+        // Form Submissions
+        const allForms = document.querySelectorAll('.cta-form form');
+        
+        allForms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Here you would typically send the form data to your server
+                alert('Thank you for your interest! We will contact you shortly.');
+                
+                // Reset form
+                this.reset();
+            });
+        });
+
+        // Smooth Scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs & Training - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-svg:hover {
+            opacity: 0.6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #ff4547;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-video {
+            max-width: 450px;
+            margin: 0 auto 2.5rem;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            border-radius: 1rem;
+            padding: 2px;
+        }
+
+        .hero-video-inner {
+            background: var(--white);
+            border-radius: 0.9rem;
+            padding: 3rem;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--zurit-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Featured Programs */
+        .featured-programs {
+            padding: 5rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .program-card:hover {
+            border-color: var(--zurit-purple);
+            box-shadow: 0 10px 40px rgba(118, 57, 194, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .program-thumbnail {
+            height: 200px;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .program-content {
+            padding: 2rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .program-card p {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            min-height: 80px;
+        }
+
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        .program-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--zurit-purple);
+            margin-bottom: 1rem;
+        }
+
+        .program-hover-info {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(118, 57, 194, 0.98);
+            color: var(--white);
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .program-card:hover .program-hover-info {
+            opacity: 1;
+        }
+
+        .program-hover-info h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .program-hover-info ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .program-hover-info li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .program-hover-info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--prosper-coral);
+            font-weight: 700;
+        }
+
+        .program-testimonial {
+            font-style: italic;
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Program Deep Dives */
+        .program-details {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .expandable-section {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .expandable-header {
+            padding: 1.5rem 2rem;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .expandable-header:hover {
+            background: var(--light-gray);
+        }
+
+        .expandable-header h3 {
+            font-size: 1.5rem;
+            color: var(--zurit-purple);
+        }
+
+        .expand-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .expandable-section.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .expandable-section.active .expandable-content {
+            max-height: 1000px;
+        }
+
+        .expandable-inner {
+            padding: 2rem;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .learning-outcomes {
+            margin-bottom: 2rem;
+        }
+
+        .learning-outcomes h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .learning-outcomes ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .learning-outcomes li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .learning-outcomes li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--prosper-coral);
+            font-weight: 700;
+        }
+
+        /* Training Calendar */
+        .training-calendar {
+            padding: 5rem 1.5rem;
+        }
+
+        .calendar-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--zurit-purple);
+        }
+
+        .calendar-table {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .calendar-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .calendar-table th,
+        .calendar-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .calendar-table th {
+            background: var(--zurit-purple);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .calendar-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .calendar-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .table-price {
+            font-weight: 700;
+            color: var(--zurit-purple);
+            font-size: 1.125rem;
+        }
+
+        .calendar-download {
+            text-align: center;
+        }
+
+        .download-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-radius: 1rem;
+            display: none;
+        }
+
+        .download-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--zurit-purple);
+        }
+
+        /* Custom Training */
+        .custom-training {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--zurit-purple), #5f2d9d);
+            color: var(--white);
+        }
+
+        .custom-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .custom-training h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .custom-training p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .module-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .partner-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .partner-logo {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 700;
+            color: var(--zurit-purple);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--zurit-purple);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-size: 1.125rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--zurit-purple);
+        }
+
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        /* Learning Path */
+        .learning-path {
+            padding: 5rem 1.5rem;
+        }
+
+        .path-flow {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .path-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .path-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .path-step h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .path-arrow {
+            font-size: 2rem;
+            color: var(--zurit-purple);
+            margin: 0 1rem;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .final-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .btn-white:hover {
+            background: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Sticky CTA Button */
+        .sticky-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+        }
+
+        .sticky-cta.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sticky-cta button {
+            padding: 1rem 2rem;
+            background: var(--prosper-coral);
+            color: var(--white);
+            border: none;
+            border-radius: 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 91, 93, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .sticky-cta button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(255, 91, 93, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .path-flow {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .path-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-table {
+                overflow-x: auto;
+            }
+
+            .calendar-table th,
+            .calendar-table td {
+                padding: 1rem;
+                font-size: 0.875rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta h2,
+            .custom-training h2 {
+                font-size: 2rem;
+            }
+
+            .sticky-cta {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .sticky-cta button {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Learn. Apply. Prosper.</h1>
+            <p>Our programs are designed to help professionals, entrepreneurs, and trustees make smarter financial decisions and sustain long-term prosperity.</p>
+            
+            <div class="hero-video">
+                <div class="hero-video-inner">
+                    <div class="play-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="white">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-ctas">
+                <a href="#calendar" class="btn btn-primary">View Upcoming Trainings</a>
+                <a href="#download" class="btn btn-outline">Download 2025–2026 Calendar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Programs -->
+    <section class="featured-programs">
+        <div class="container">
+            <h2 class="section-title">Featured Flagship Programs</h2>
+            <p class="section-subtitle">Transform your financial future with our expert-led training programs</p>
+            
+            <div class="programs-grid">
+                <!-- Program 1 -->
+                <div class="program-card">
+                    <div class="program-thumbnail">🎓</div>
+                    <div class="program-content">
+                        <h3>Prosperity Fundamentals Masterclass</h3>
+                        <p>A 5-week guided course covering budgeting, debt management, and investments. Your blueprint for building lasting wealth.</p>
+                        <div class="program-meta">
+                            <span>⏱ 5 Weeks</span>
+                            <span>💻 Virtual</span>
+                        </div>
+                        <div class="program-price">KSh 15,000</div>
+                        <a href="#enroll" class="btn btn-primary" style="width: 100%;">Enroll Now</a>
+                    </div>
+                    <div class="program-hover-info">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>Wealth-building principles</li>
+                            <li>Best practices for investing</li>
+                            <li>How to systemize your finances</li>
+                            <li>Debt elimination strategies</li>
+                            <li>Building emergency funds</li>
+                        </ul>
+                        <div class="program-testimonial">
+                            "This masterclass completely changed my relationship with money. I finally have a clear path to wealth." - Sarah K.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="program-card">
+                    <div class="program-thumbnail">🏖️</div>
+                    <div class="program-content">
+                        <h3>From Salary to Security: Retirement Program</h3>
+                        <p>A practical journey into retirement readiness covering finances, health, and lifestyle.</p>
+                        <div class="program-meta">
+                            <span>⏱ 3 Days</span>
+                            <span>🔄 Hybrid</span>
+                        </div>
+                        <div class="program-price">KSh 50,000</div>
+                        <a href="#enroll" class="btn btn-secondary" style="width: 100%;">Book Seat</a>
+                    </div>
+                    <div class="program-hover-info">
+                        <h4>Program Modules:</h4>
+                        <ul>
+                            <li>Retirement mindset shifts</li>
+                            <li>Investment portfolio planning</li>
+                            <li>Healthcare and insurance</li>
+                            <li>Estate planning basics</li>
+                            <li>Post-retirement income streams</li>
+                        </ul>
+                        <div class="program-testimonial">
+                            "I was terrified about retirement. Now I have a clear plan and peace of mind." - John M., 52
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="program-card">
+                    <div class="program-thumbnail">⚖️</div>
+                    <div class="program-content">
+                        <h3>Strategic Governance & Oversight of Investments</h3>
+                        <p>Train trustees and boards to interrogate portfolios, manage risk, and enhance compliance.</p>
+                        <div class="program-meta">
+                            <span>⏱ 5 Days</span>
+                            <span>🏨 Offsite</span>
+                        </div>
+                        <div class="program-price">KSh 79,000</div>
+                        <a href="#enroll" class="btn btn-primary" style="width: 100%;">Reserve Spot</a>
+                    </div>
+                    <div class="program-hover-info">
+                        <h4>Key Topics:</h4>
+                        <ul>
+                            <li>Red flag detection in investments</li>
+                            <li>Oversight frameworks</li>
+                            <li>Compliance and regulatory requirements</li>
+                            <li>Portfolio risk assessment</li>
+                            <li>Board effectiveness strategies</li>
+                        </ul>
+                        <div class="program-testimonial">
+                            "Our board is now asking the right questions. Investment oversight has improved dramatically." - Board Chair
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Deep Dives -->
+    <section class="program-details">
+        <div class="container">
+            <h2 class="section-title">Explore Program Details</h2>
+            <p class="section-subtitle">Click to expand and learn more about each program</p>
+
+            <!-- Prosperity Masterclass Details -->
+            <div class="expandable-section">
+                <div class="expandable-header">
+                    <h3>Prosperity Fundamentals Masterclass</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-inner">
+                        <div class="learning-outcomes">
+                            <h4>What You'll Learn:</h4>
+                            <ul>
+                                <li>Wealth-building principles that work in African contexts</li>
+                                <li>Best practices for investing in stocks, bonds, and alternatives</li>
+                                <li>How to systemize your finances for automatic success</li>
+                                <li>Debt elimination strategies that actually work</li>
+                                <li>Building a 6-month emergency fund</li>
+                                <li>Tax optimization and legal structures</li>
+                            </ul>
+                        </div>
+                        <p><strong>Next Start Dates:</strong> January 15, March 10, May 5, 2025</p>
+                        <p style="margin: 1rem 0;"><strong>Format:</strong> Live virtual sessions every week + recorded content + WhatsApp community support</p>
+                        <a href="#enroll" class="btn btn-primary">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Retirement Program Details -->
+            <div class="expandable-section">
+                <div class="expandable-header">
+                    <h3>From Salary to Security: Retirement Program</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-inner">
+                        <div class="learning-outcomes">
+                            <h4>Program Modules:</h4>
+                            <ul>
+                                <li>Retirement mindset shifts and emotional preparation</li>
+                                <li>Investment portfolio planning for retirement income</li>
+                                <li>Healthcare, insurance, and medical planning</li>
+                                <li>Estate planning and inheritance structures</li>
+                                <li>Post-retirement income streams and business ideas</li>
+                                <li>Lifestyle design for fulfilling retirement</li>
+                            </ul>
+                        </div>
+                        <p><strong>Next Sessions:</strong> November 5-7, 2025 (Nairobi) | February 10-12, 2026 (Mombasa)</p>
+                        <p style="margin: 1rem 0;"><strong>Format:</strong> 2 days in-person + 1 day virtual follow-up</p>
+                        <a href="#enroll" class="btn btn-secondary">Reserve Your Seat</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Governance Program Details -->
+            <div class="expandable-section">
+                <div class="expandable-header">
+                    <h3>Strategic Governance & Oversight of Investments</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-inner">
+                        <div class="learning-outcomes">
+                            <h4>Training Modules:</h4>
+                            <ul>
+                                <li>Red flag detection in investment proposals</li>
+                                <li>Oversight frameworks for effective governance</li>
+                                <li>Compliance and regulatory requirements (RBA, IRA)</li>
+                                <li>Portfolio risk assessment and monitoring</li>
+                                <li>Board effectiveness and fiduciary responsibilities</li>
+                                <li>Case studies of governance failures and successes</li>
+                            </ul>
+                        </div>
+                        <p><strong>Next Offsites:</strong> July 14-18, 2025 (Naivasha) | November 10-14, 2025 (Kisumu)</p>
+                        <p style="margin: 1rem 0;"><strong>Format:</strong> 5-day immersive offsite with expert facilitators</p>
+                        <a href="#enroll" class="btn btn-primary">Book Offsite Program</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Calendar -->
+    <section class="training-calendar" id="calendar">
+        <div class="container">
+            <h2 class="section-title">2026 Training Calendar</h2>
+            <p class="section-subtitle">Find the perfect program and date for your schedule</p>
+
+            <div class="calendar-filters">
+                <select class="filter-select" id="month-filter">
+                    <option value="all">All Months</option>
+                    <option value="jan">January 2025</option>
+                    <option value="feb">February 2025</option>
+                    <option value="mar">March 2025</option>
+                    <option value="jul">July 2025</option>
+                    <option value="nov">November 2025</option>
+                </select>
+
+                <select class="filter-select" id="location-filter">
+                    <option value="all">All Locations</option>
+                    <option value="virtual">Virtual</option>
+                    <option value="nairobi">Nairobi</option>
+                    <option value="naivasha">Naivasha</option>
+                    <option value="kisumu">Kisumu</option>
+                    <option value="machakos">Machakos</option>
+                    <option value="mombasa">Mombasa</option>
+                </select>
+
+                <select class="filter-select" id="program-filter">
+                    <option value="all">All Programs</option>
+                    <option value="masterclass">Masterclass</option>
+                    <option value="governance">Governance</option>
+                    <option value="retirement">Retirement</option>
+                    <option value="alternative">Alternative Investments</option>
+                </select>
+            </div>
+
+            <div class="calendar-table">
+                <table id="calendar-data">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Program</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-month="jul" data-location="naivasha" data-program="governance">
+                            <td>14–18 July 2025</td>
+                            <td>Naivasha</td>
+                            <td>Strategic Governance & Oversight</td>
+                            <td class="table-price">KSh 79,000</td>
+                            <td><a href="#reserve" class="btn btn-primary">Reserve Seat</a></td>
+                        </tr>
+                        <tr data-month="jul" data-location="virtual" data-program="masterclass">
+                            <td>26 July 2025</td>
+                            <td>Virtual</td>
+                            <td>Debt Detox – Prosperity Circle</td>
+                            <td class="table-price">KSh 1,000</td>
+                            <td><a href="#register" class="btn btn-secondary">Register</a></td>
+                        </tr>
+                        <tr data-month="nov" data-location="nairobi" data-program="retirement">
+                            <td>5–7 Nov 2025</td>
+                            <td>Nairobi</td>
+                            <td>From Salary to Security</td>
+                            <td class="table-price">KSh 50,000</td>
+                            <td><a href="#book" class="btn btn-primary">Book Seat</a></td>
+                        </tr>
+                        <tr data-month="nov" data-location="kisumu" data-program="alternative">
+                            <td>10–14 Nov 2025</td>
+                            <td>Kisumu</td>
+                            <td>Fundamentals of Investments</td>
+                            <td class="table-price">KSh 79,000</td>
+                            <td><a href="#join" class="btn btn-primary">Join Now</a></td>
+                        </tr>
+                        <tr data-month="jan" data-location="virtual" data-program="masterclass">
+                            <td>15 Jan 2025</td>
+                            <td>Virtual</td>
+                            <td>Prosperity Fundamentals Masterclass</td>
+                            <td class="table-price">KSh 15,000</td>
+                            <td><a href="#enroll" class="btn btn-primary">Enroll</a></td>
+                        </tr>
+                        <tr data-month="feb" data-location="mombasa" data-program="retirement">
+                            <td>10–12 Feb 2026</td>
+                            <td>Mombasa</td>
+                            <td>From Salary to Security</td>
+                            <td class="table-price">KSh 50,000</td>
+                            <td><a href="#book" class="btn btn-primary">Book Seat</a></td>
+                        </tr>
+                        <tr data-month="mar" data-location="machakos" data-program="governance">
+                            <td>20–24 Mar 2025</td>
+                            <td>Machakos</td>
+                            <td>Strategic Governance & Oversight</td>
+                            <td class="table-price">KSh 79,000</td>
+                            <td><a href="#reserve" class="btn btn-primary">Reserve Seat</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="calendar-download" id="download">
+                <button class="btn btn-primary" id="show-download-form">Download Full 2026 Training Calendar (PDF)</button>
+                
+                <div class="download-form" id="download-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--zurit-purple);">Get Your Free Calendar</h3>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Download Calendar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Training -->
+    <section class="custom-training">
+        <div class="container">
+            <div class="custom-content">
+                <h2>Want a customized program for your team?</h2>
+                <p>We design in-house workshops for corporates, SACCOs, and public institutions that blend financial wellness with leadership growth.</p>
+
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <h4>Employee Financial Wellness</h4>
+                        <p>Boost productivity through financial literacy</p>
+                    </div>
+                    <div class="module-card">
+                        <h4>Retirement Planning</h4>
+                        <p>Prepare your workforce for secure futures</p>
+                    </div>
+                    <div class="module-card">
+                        <h4>Enterprise & Investment Basics</h4>
+                        <p>Build financial acumen across your organization</p>
+                    </div>
+                </div>
+
+                <a href="#proposal" class="btn btn-white">Request a Custom Training Proposal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Trusted by leading institutions across Kenya and beyond</h2>
+
+            <div class="partner-logos">
+                <div class="partner-logo">ICPAK</div>
+                <div class="partner-logo">IHRM</div>
+                <div class="partner-logo">SACCOs</div>
+                <div class="partner-logo">Insurance Firms</div>
+                <div class="partner-logo">Banks</div>
+                <div class="partner-logo">Pension Schemes</div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Zurit's governance training was a game-changer for our investment committee — we now make decisions with clarity and data."</p>
+                    <p class="testimonial-author">Board Member</p>
+                    <p class="testimonial-role">Pension Scheme, Kenya Power</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Prosperity Masterclass gave me tools I use every single day. My savings have tripled in just 6 months."</p>
+                    <p class="testimonial-author">Michael Ochieng</p>
+                    <p class="testimonial-role">Software Developer, Nairobi</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Our SACCO board went from confused to confident. The training on risk assessment was invaluable."</p>
+                    <p class="testimonial-author">Jane Wambui</p>
+                    <p class="testimonial-role">SACCO Treasurer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section class="learning-path">
+        <div class="container">
+            <h2 class="section-title">Your Prosperity Learning Path</h2>
+            <p class="section-subtitle">Start small, grow continuously, achieve lasting prosperity</p>
+
+            <div class="path-flow">
+                <div class="path-step">
+                    <div class="path-icon">📈</div>
+                    <h4>Start with</h4>
+                    <p>Prosperity Circles & Dashboard</p>
+                </div>
+                <div class="path-arrow">→</div>
+                <div class="path-step">
+                    <div class="path-icon">🎓</div>
+                    <h4>Advance to</h4>
+                    <p>The Flagship Prosperity Masterclass</p>
+                </div>
+                <div class="path-arrow">→</div>
+                <div class="path-step">
+                    <div class="path-icon">🏛️</div>
+                    <h4>Expand into</h4>
+                    <p>MSME or Trustee Advisory</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#start" class="btn btn-primary btn-lg">Start My Prosperity Path</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to take control of your financial journey?</h2>
+            <p>Join thousands of professionals and institutions who've learned to turn income into lasting prosperity with Zurit.</p>
+            <div class="final-ctas">
+                <a href="#enroll" class="btn btn-white">Enroll in a Program</a>
+                <a href="#call" class="btn btn-outline" style="border-color: white; color: white;">Book a Call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/zurit-light.svg" alt="Zurit Logo">
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="programs-training.html">Programs</a></li>
+                        <li><a href="#advisory">Advisory</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <button onclick="window.location.href='#enroll'">Enroll Now</button>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        const stickyCta = document.getElementById('sticky-cta');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Show sticky CTA after scrolling down
+            if (window.scrollY > 800) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+
+        // Expandable Sections
+        const expandableSections = document.querySelectorAll('.expandable-section');
+        
+        expandableSections.forEach(section => {
+            const header = section.querySelector('.expandable-header');
+            header.addEventListener('click', function() {
+                section.classList.toggle('active');
+            });
+        });
+
+        // Calendar Filters
+        const monthFilter = document.getElementById('month-filter');
+        const locationFilter = document.getElementById('location-filter');
+        const programFilter = document.getElementById('program-filter');
+        const calendarRows = document.querySelectorAll('#calendar-data tbody tr');
+
+        function filterCalendar() {
+            const month = monthFilter.value;
+            const location = locationFilter.value;
+            const program = programFilter.value;
+
+            calendarRows.forEach(row => {
+                const rowMonth = row.getAttribute('data-month');
+                const rowLocation = row.getAttribute('data-location');
+                const rowProgram = row.getAttribute('data-program');
+
+                const matchMonth = month === 'all' || rowMonth === month;
+                const matchLocation = location === 'all' || rowLocation === location;
+                const matchProgram = program === 'all' || rowProgram === program;
+
+                if (matchMonth && matchLocation && matchProgram) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        monthFilter.addEventListener('change', filterCalendar);
+        locationFilter.addEventListener('change', filterCalendar);
+        programFilter.addEventListener('change', filterCalendar);
+
+        // Download Form Toggle
+        const showDownloadBtn = document.getElementById('show-download-form');
+        const downloadForm = document.getElementById('download-form');
+
+        showDownloadBtn.addEventListener('click', function() {
+            downloadForm.classList.toggle('active');
+        });
+
+        // Form Submission
+        downloadForm.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your calendar will be sent to your email shortly.');
+            this.reset();
+            downloadForm.classList.remove('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

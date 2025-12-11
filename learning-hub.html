@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Hub - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-svg:hover {
+            opacity: 0.6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #ff4547;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--zurit-purple) 0%, #5f2d9d 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .btn-white:hover {
+            background: var(--light-gray);
+        }
+
+        .content-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .preview-item {
+            aspect-ratio: 16/9;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            padding: 5rem 1.5rem 3rem;
+            background: var(--white);
+        }
+
+        .tabs-navigation {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            font-family: 'Zilla Slab', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--zurit-purple);
+        }
+
+        .tab-btn.active {
+            color: var(--zurit-purple);
+        }
+
+        .tab-btn.active:after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--zurit-purple);
+            border-radius: 2px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Video Grid */
+        .video-featured {
+            background: var(--black);
+            border-radius: 1rem;
+            aspect-ratio: 16/9;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--prosper-coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-thumbnail {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-meta {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        /* Articles Grid */
+        .articles-featured {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .article-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .article-image {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            position: relative;
+        }
+
+        .article-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--white);
+            color: var(--zurit-purple);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .article-excerpt {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        /* Podcast Section */
+        .podcast-featured {
+            background: var(--light-gray);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .podcast-artwork {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+        }
+
+        .podcast-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .podcast-description {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+
+        .podcast-platforms {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .podcast-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .podcast-episode {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .podcast-episode:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .episode-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--zurit-purple);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        .episode-info {
+            flex: 1;
+        }
+
+        .episode-info h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .episode-duration {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        /* Tools Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            border-color: var(--zurit-purple);
+            box-shadow: 0 8px 30px rgba(118, 57, 194, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .tool-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--zurit-purple);
+        }
+
+        .tool-card p {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Insights Section */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .insight-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .insight-chart {
+            aspect-ratio: 16/9;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--zurit-purple);
+            font-size: 3rem;
+        }
+
+        .insight-content {
+            padding: 1.5rem;
+        }
+
+        .insight-date {
+            font-size: 0.75rem;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .insight-summary {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* Success Stories */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .story-video {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .story-content {
+            padding: 2rem;
+        }
+
+        .story-quote {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .story-metric {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--zurit-purple);
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        .story-author {
+            font-weight: 600;
+            color: var(--zurit-purple);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            color: var(--white);
+        }
+
+        .newsletter-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: 2px solid var(--white);
+        }
+
+        .newsletter-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.125rem;
+            color: #4a5568;
+            margin-bottom: 2.5rem;
+        }
+
+        .final-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Sticky Newsletter CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+        }
+
+        .sticky-cta.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sticky-cta button {
+            padding: 1rem 2rem;
+            background: var(--prosper-coral);
+            color: var(--white);
+            border: none;
+            border-radius: 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 91, 93, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .sticky-cta button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(255, 91, 93, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .podcast-featured {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-navigation {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2,
+            .newsletter-section h2,
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sticky-cta {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .sticky-cta button {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .content-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Your Home for Practical Financial Knowledge</h1>
+            <p>Get access to insights, tools, videos, articles, and conversations that help you make better financial decisions. Delivered daily, weekly, and monthly.</p>
+            <div class="hero-ctas">
+                <a href="#join" class="btn btn-white">Join the Prosperity Talks (Free)</a>
+                <a href="#content" class="btn btn-outline" style="border-color: white; color: white;">Explore Learning Content</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Tabs -->
+    <section class="content-tabs" id="content">
+        <div class="container">
+            <div class="tabs-navigation">
+                <button class="tab-btn active" data-tab="talks">Prosperity Talks</button>
+                <button class="tab-btn" data-tab="articles">Articles</button>
+                <button class="tab-btn" data-tab="podcast">Podcast</button>
+                <button class="tab-btn" data-tab="tools">Tools & Templates</button>
+                <button class="tab-btn" data-tab="insights">Market Insights</button>
+                <button class="tab-btn" data-tab="stories">Success Stories</button>
+            </div>
+
+            <!-- Prosperity Talks Tab -->
+            <div class="tab-content active" id="talks-content">
+                <div class="section-header">
+                    <h2>Financial lessons made simple, one Talk at a time</h2>
+                    <p>Short, practical videos led by experts covering budgeting, investing, debt, retirement, SME finance, and more.</p>
+                </div>
+
+                <div class="video-featured">
+                    <div class="play-button">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <h3>How to Build an Emergency Fund in 90 Days</h3>
+                            <p class="video-meta">5 min • 3 days ago</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <h3>5 Investment Mistakes Kenyans Make</h3>
+                            <p class="video-meta">8 min • 1 week ago</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <h3>Understanding Your Payslip & Take-Home Pay</h3>
+                            <p class="video-meta">6 min • 2 weeks ago</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <h3>Debt Detox: How to Pay Off Loans Faster</h3>
+                            <p class="video-meta">10 min • 3 weeks ago</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <h3>Retirement Planning for Professionals</h3>
+                            <p class="video-meta">12 min • 1 month ago</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <h3>SME Cashflow Management 101</h3>
+                            <p class="video-meta">7 min • 1 month ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#all-talks" class="btn btn-primary">Watch All Prosperity Talks</a>
+                    <a href="#summary" class="btn btn-outline" style="margin-left: 1rem;">Download Today's Talk Summary</a>
+                </div>
+            </div>
+
+            <!-- Articles Tab -->
+            <div class="tab-content" id="articles-content">
+                <div class="section-header">
+                    <h2>Smart Money Insights & Practical Guides</h2>
+                    <p>Deep dives into investing, budgeting, debt management, and financial wellness</p>
+                </div>
+
+                <div class="articles-featured">
+                    <div class="article-card">
+                        <div class="article-image">
+                            <span class="article-category">Investing</span>
+                        </div>
+                        <div class="article-content">
+                            <h3>The Complete Guide to Investing in the Nairobi Securities Exchange</h3>
+                            <p class="article-excerpt">Everything you need to know to start investing in stocks as a Kenyan professional. From opening a CDS account to picking your first shares.</p>
+                            <div class="article-meta">
+                                <span>15 min read</span>
+                                <span>Nov 10, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <div class="article-image">
+                            <span class="article-category">Budgeting</span>
+                        </div>
+                        <div class="article-content">
+                            <h3>The 50/30/20 Rule Adapted for Kenyan Salaries</h3>
+                            <p class="article-excerpt">How to make the popular budgeting framework work with your take-home pay, including shillings, chamas, and side hustles.</p>
+                            <div class="article-meta">
+                                <span>10 min read</span>
+                                <span>Nov 5, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <div class="article-image">
+                            <span class="article-category">SMEs</span>
+                        </div>
+                        <div class="article-content">
+                            <h3>How to Price Your Services for Profitability</h3>
+                            <p class="article-excerpt">Stop undercharging. Learn the formula successful SMEs use to price services that cover costs and generate profit.</p>
+                            <div class="article-meta">
+                                <span>12 min read</span>
+                                <span>Oct 28, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#blog" class="btn btn-primary">Read More Articles</a>
+                </div>
+            </div>
+
+            <!-- Podcast Tab -->
+            <div class="tab-content" id="podcast-content">
+                <div class="section-header">
+                    <h2>Conversations That Change How You Think About Money</h2>
+                    <p>A weekly podcast hosted by Elizabeth Nkukuu, unpacking money mindsets, prosperity habits, investment lessons, and guest expert insights.</p>
+                </div>
+
+                <div class="podcast-featured">
+                    <div class="podcast-artwork">🎙️</div>
+                    <div class="podcast-info">
+                        <h3>Latest Episode: The Psychology of Saving</h3>
+                        <p class="podcast-description">Why we struggle to save even when we earn well, and the behavioral economics behind building a savings habit.</p>
+                        <div class="podcast-platforms">
+                            <a href="#youtube" class="btn btn-outline">YouTube</a>
+                            <a href="#spotify" class="btn btn-outline">Spotify</a>
+                            <a href="#apple" class="btn btn-outline">Apple Podcasts</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="podcast-list">
+                    <div class="podcast-episode">
+                        <div class="episode-number">EP 45</div>
+                        <div class="episode-info">
+                            <h4>The Psychology of Saving</h4>
+                            <p class="episode-duration">42 min • Nov 12, 2025</p>
+                        </div>
+                    </div>
+                    <div class="podcast-episode">
+                        <div class="episode-number">EP 44</div>
+                        <div class="episode-info">
+                            <h4>Real Estate vs Stocks: Which Should You Choose?</h4>
+                            <p class="episode-duration">38 min • Nov 5, 2025</p>
+                        </div>
+                    </div>
+                    <div class="podcast-episode">
+                        <div class="episode-number">EP 43</div>
+                        <div class="episode-info">
+                            <h4>Building Generational Wealth with Guest Jane Wanjiru</h4>
+                            <p class="episode-duration">50 min • Oct 29, 2025</p>
+                        </div>
+                    </div>
+                    <div class="podcast-episode">
+                        <div class="episode-number">EP 42</div>
+                        <div class="episode-info">
+                            <h4>How to Negotiate Your Salary</h4>
+                            <p class="episode-duration">35 min • Oct 22, 2025</p>
+                        </div>
+                    </div>
+                    <div class="podcast-episode">
+                        <div class="episode-number">EP 41</div>
+                        <div class="episode-info">
+                            <h4>Understanding Unit Trusts & Money Market Funds</h4>
+                            <p class="episode-duration">45 min • Oct 15, 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools & Templates Tab -->
+            <div class="tab-content" id="tools-content">
+                <div class="section-header">
+                    <h2>Practical Tools to Help You Take Action</h2>
+                    <p>Download ready-to-use templates and tools created by our experts</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <h3>Monthly Budget Template</h3>
+                        <p>Excel template with income tracking, expense categories, and automatic calculations</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">💰</div>
+                        <h3>Savings Tracker</h3>
+                        <p>Visual tracker to monitor your savings goals and celebrate milestones</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📉</div>
+                        <h3>Debt Avalanche Spreadsheet</h3>
+                        <p>Calculate optimal debt repayment strategy and see your debt-free date</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">✅</div>
+                        <h3>Investment Checklist</h3>
+                        <p>Evaluate investment opportunities with our due diligence framework</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">👥</div>
+                        <h3>Chama Governance Toolkit</h3>
+                        <p>Complete package: constitution, meeting templates, and financial policies</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">⚖️</div>
+                        <h3>Trustee Oversight Checklist</h3>
+                        <p>Questions trustees should ask when reviewing investment portfolios</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📈</div>
+                        <h3>Net Worth Template</h3>
+                        <p>Track your assets, liabilities, and net worth growth over time</p>
+                        <a href="#download" class="btn btn-primary">Download Free</a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎁</div>
+                        <h3>Personal Finance Starter Pack</h3>
+                        <p>Bundle of 5 essential templates for financial beginners</p>
+                        <a href="#download" class="btn btn-secondary">Get Full Pack</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Insights Tab -->
+            <div class="tab-content" id="insights-content">
+                <div class="section-header">
+                    <h2>Market Trends & Guided Insights</h2>
+                    <p>Stay informed with expert analysis on economic trends and market movements</p>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-chart">📊</div>
+                        <div class="insight-content">
+                            <p class="insight-date">November 2024</p>
+                            <h3>Q4 2024 Economic Outlook</h3>
+                            <p class="insight-summary">Interest rate projections, inflation trends, and what they mean for your investments and borrowing costs.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-chart">💱</div>
+                        <div class="insight-content">
+                            <p class="insight-date">October 2025</p>
+                            <h3>Understanding the CBK Rate Decision</h3>
+                            <p class="insight-summary">How the Central Bank's policy rate affects your savings, loans, and investment returns.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-chart">🏦</div>
+                        <div class="insight-content">
+                            <p class="insight-date">October 2025</p>
+                            <h3>SACCO Sector Performance Review</h3>
+                            <p class="insight-summary">Dividend trends, asset growth, and governance improvements in Kenya's SACCO movement.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-chart">🏢</div>
+                        <div class="insight-content">
+                            <p class="insight-date">September 2025</p>
+                            <h3>SME Access to Finance Report</h3>
+                            <p class="insight-summary">Funding landscape, alternative financing options, and what SMEs should know.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-chart">💼</div>
+                        <div class="insight-content">
+                            <p class="insight-date">September 2025</p>
+                            <h3>Pension Industry Trends</h3>
+                            <p class="insight-summary">Returns analysis, regulatory changes, and what trustees need to watch.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-chart">📉</div>
+                        <div class="insight-content">
+                            <p class="insight-date">August 2025</p>
+                            <h3>NSE Performance Analysis</h3>
+                            <p class="insight-summary">Market movements, sector performance, and opportunities for retail investors.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#all-insights" class="btn btn-primary">View All Insights</a>
+                </div>
+            </div>
+
+            <!-- Success Stories Tab -->
+            <div class="tab-content" id="stories-content">
+                <div class="section-header">
+                    <h2>Real People. Real Institutions. Real Progress.</h2>
+                    <p>Discover how Zurit's programs and advisory have transformed financial outcomes</p>
+                </div>
+
+                <div class="stories-grid">
+                    <div class="story-card">
+                        <div class="story-video">🎥</div>
+                        <div class="story-content">
+                            <p class="story-quote">"I went from living paycheck to paycheck to having a 6-month emergency fund and growing investments."</p>
+                            <div class="story-metric">
+                                <div class="metric-value">60%</div>
+                                <div class="metric-label">Debt Reduced in 6 Months</div>
+                            </div>
+                            <p class="story-author">Sarah Mwangi, HR Professional</p>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-video">🎥</div>
+                        <div class="story-content">
+                            <p class="story-quote">"Zurit's advisory helped us structure our business and secure our first major funding round."</p>
+                            <div class="story-metric">
+                                <div class="metric-value">KES 25M</div>
+                                <div class="metric-label">First-Time Fundraising</div>
+                            </div>
+                            <p class="story-author">David Omondi, Tech Founder</p>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-video">🎥</div>
+                        <div class="story-content">
+                            <p class="story-quote">"Our chama transformed from chaos to a structured investment group with clear governance."</p>
+                            <div class="story-metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Member Trust Restored</div>
+                            </div>
+                            <p class="story-author">Grace Wanjiru, Chama Chairperson</p>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-video">🎥</div>
+                        <div class="story-content">
+                            <p class="story-quote">"After the governance training, our board now asks the right questions and our portfolio performs better."</p>
+                            <div class="story-metric">
+                                <div class="metric-value">+18%</div>
+                                <div class="metric-label">Portfolio Performance Improved</div>
+                            </div>
+                            <p class="story-author">John Kariuki, Pension Trustee</p>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-video">🎥</div>
+                        <div class="story-content">
+                            <p class="story-quote">"The retirement program gave me peace of mind. I now have a clear plan for my post-work life."</p>
+                            <div class="story-metric">
+                                <div class="metric-value">Secured</div>
+                                <div class="metric-label">Retirement Confidence</div>
+                            </div>
+                            <p class="story-author">Peter Njoroge, Corporate Executive</p>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-video">🎥</div>
+                        <div class="story-content">
+                            <p class="story-quote">"Our SACCO's investment decisions are now data-driven and our members have full confidence in the board."</p>
+                            <div class="story-metric">
+                                <div class="metric-value">+20%</div>
+                                <div class="metric-label">Member Returns Increased</div>
+                            </div>
+                            <p class="story-author">Mary Akinyi, SACCO Treasurer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#all-stories" class="btn btn-primary">View All Stories</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" id="join">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Join 2,000+ Learners in our Mailing List</h2>
+                <p>Receive weekly insights, tools, templates, market updates, and prosperity lessons straight to your inbox.</p>
+                
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-white">Join Free</button>
+                </form>
+
+                <div class="newsletter-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📚</div>
+                        <p>Weekly lessons</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📅</div>
+                        <p>Training updates</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💡</div>
+                        <p>Founder insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Learn, Grow, and Build Prosperity?</h2>
+            <p>Take the next step in your financial journey</p>
+            <div class="final-ctas">
+                <a href="programs-training.html" class="btn btn-primary">Explore Trainings</a>
+                <a href="advisory.html" class="btn btn-secondary">Book an Advisory Call</a>
+                <a href="#calendar" class="btn btn-outline">Download the Training Calendar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/zurit-light.svg" alt="Zurit Logo">
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="programs-training.html">Programs</a></li>
+                        <li><a href="advisory.html">Advisory</a></li>
+                        <li><a href="learning-hub.html">Learning Hub</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <button onclick="window.location.href='#join'">Join Prosperity Circle</button>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        const stickyCta = document.getElementById('sticky-cta');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Show sticky CTA after scrolling down
+            if (window.scrollY > 800) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+
+        // Tab Navigation
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(targetTab + '-content').classList.add('active');
+            });
+        });
+
+        // Tool Download Email Gate
+        document.querySelectorAll('.tool-card .btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const toolName = this.closest('.tool-card').querySelector('h3').textContent;
+                const email = prompt(`Enter your email to download ${toolName}:`);
+                
+                if (email && email.includes('@')) {
+                    alert(`Thank you! ${toolName} will be sent to ${email}`);
+                    // Here you would integrate with your email marketing system
+                }
+            });
+        });
+
+        // Newsletter Form Submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert(`Welcome to the Prosperity Circle! Check your inbox at ${email}`);
+            this.reset();
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

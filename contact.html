@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-svg:hover {
+            opacity: 0.6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #ff4547;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--zurit-purple);
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            color: #4a5568;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Contact Options */
+        .contact-options {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .option-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .option-card:hover {
+            border-color: var(--zurit-purple);
+            box-shadow: 0 10px 40px rgba(118, 57, 194, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .option-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .option-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .option-card p {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Form */
+        .contact-form-section {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--zurit-purple);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            font-weight: 400;
+            font-size: 0.875rem;
+            color: #4a5568;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--zurit-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(118, 57, 194, 0.3);
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: #718096;
+        }
+
+        .form-note svg {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 0.25rem;
+        }
+
+        /* Direct Contact */
+        .direct-contact {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-method {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .contact-method-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-method h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method a {
+            color: var(--zurit-purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-method:hover a {
+            color: var(--white);
+        }
+
+        .contact-method p {
+            color: #4a5568;
+        }
+
+        .contact-method:hover p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Office Location */
+        .office-location {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .location-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .location-info p {
+            color: #4a5568;
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+        }
+
+        .map-placeholder {
+            aspect-ratio: 16/9;
+            background: var(--white);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e2e8f0;
+            color: var(--zurit-purple);
+            font-size: 3rem;
+        }
+
+        /* Book Meeting */
+        .book-meeting {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .booking-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .booking-card {
+            background: var(--light-gray);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .booking-card:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .booking-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .booking-card p {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-card:hover p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .booking-card .btn {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .booking-card:hover .btn {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--light-gray);
+        }
+
+        .faq-question h4 {
+            font-size: 1.125rem;
+            color: var(--zurit-purple);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 2rem 1.5rem;
+            color: #4a5568;
+        }
+
+        /* Social Media */
+        .social-media {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .btn-white:hover {
+            background: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 0.75rem;
+            color: #155724;
+            margin-bottom: 2rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title,
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>We're Here to Help You Build Prosperity With Clarity</h1>
+                <p>Whether you want to enroll in a program, request advisory, book Elizabeth for a speaking engagement, or partner with Zurit, let's connect.</p>
+                <div class="hero-ctas">
+                    <a href="#book" class="btn btn-primary btn-lg">Book a Consultation</a>
+                    <a href="#form" class="btn btn-outline btn-lg">Send a Message</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Options -->
+    <section class="contact-options">
+        <div class="container">
+            <h2 class="section-title">How Can We Support You Today?</h2>
+            <p class="section-subtitle">Choose the option that best fits your needs</p>
+
+            <div class="options-grid">
+                <div class="option-card" onclick="document.getElementById('inquiry-type').value='Training'; document.getElementById('form').scrollIntoView({behavior: 'smooth'});">
+                    <div class="option-icon">🎓</div>
+                    <h3>Training & Programs</h3>
+                    <p>Enroll, request details, or get guidance on the right course.</p>
+                    <span class="btn btn-primary">Talk to Training Team</span>
+                </div>
+
+                <div class="option-card" onclick="document.getElementById('inquiry-type').value='Advisory'; document.getElementById('form').scrollIntoView({behavior: 'smooth'});">
+                    <div class="option-icon">💼</div>
+                    <h3>Advisory Services</h3>
+                    <p>Corporate trusteeship, deal advisory, CIS, TIS, and institutional consulting.</p>
+                    <span class="btn btn-primary">Book Advisory Call</span>
+                </div>
+
+                <div class="option-card" onclick="document.getElementById('inquiry-type').value='Partnerships'; document.getElementById('form').scrollIntoView({behavior: 'smooth'});">
+                    <div class="option-icon">🤝</div>
+                    <h3>Partnerships & Corporate Bookings</h3>
+                    <p>For HR, institutions, SACCOs, and boards.</p>
+                    <span class="btn btn-primary">Submit Partnership Request</span>
+                </div>
+
+                <div class="option-card" onclick="document.getElementById('inquiry-type').value='Media'; document.getElementById('form').scrollIntoView({behavior: 'smooth'});">
+                    <div class="option-icon">🎤</div>
+                    <h3>Speaking & Media Requests</h3>
+                    <p>Invite Elizabeth Nkukuu to speak, appear on media, or join events.</p>
+                    <span class="btn btn-primary">Request Booking</span>
+                </div>
+
+                <!-- <div class="option-card" onclick="document.getElementById('inquiry-type').value='General'; document.getElementById('form').scrollIntoView({behavior: 'smooth'});">
+                    <div class="option-icon">✉️</div>
+                    <h3>General Inquiry</h3>
+                    <p>For anything else.</p>
+                    <span class="btn btn-primary">Contact Support</span>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form-section" id="form">
+        <div class="container">
+            <h2 class="section-title">Send Us a Message</h2>
+            <div class="form-container">
+                <div class="success-message" id="success-message">
+                    <h3 style="margin-bottom: 0.5rem;">✓ Thank you for reaching out!</h3>
+                    <p style="margin: 0;">The Zurit team will respond within 24 hours.</p>
+                </div>
+
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Full Name *</label>
+                            <input type="text" id="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" placeholder="+254 700 000 000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inquiry-type">What are you interested in? *</label>
+                        <select id="inquiry-type" required>
+                            <option value="">Select an option</option>
+                            <option value="Training">Training & Programs</option>
+                            <option value="Advisory">Advisory Services</option>
+                            <option value="Partnerships">Partnerships & Corporate Bookings</option>
+                            <option value="Media">Speaking & Media Requests</option>
+                            <option value="General">General Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-method">Preferred Contact Method *</label>
+                        <select id="contact-method" required>
+                            <option value="Email">Email</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Phone">Phone Call</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consent" required>
+                            <label for="consent">I agree to be contacted by the Zurit team.</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+
+                    <p class="form-note">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        Your information is 100% private and secure.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Direct Contact -->
+    <section class="direct-contact">
+        <div class="container">
+            <h2 class="section-title">Prefer to Reach Us Directly?</h2>
+            <p class="section-subtitle">We'd love to hear from you</p>
+
+            <div class="contact-grid">
+                <div class="contact-method">
+                    <div class="contact-method-icon">📧</div>
+                    <h4>Email</h4>
+                    <a href="mailto:info@zuritconsulting.com">info@zuritconsulting.com</a>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-method-icon">📞</div>
+                    <h4>Phone</h4>
+                    <a href="tel:+254759092412">+254 759 092412</a>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-method-icon">💬</div>
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/254759092412" target="_blank">Chat Now</a>
+                </div>
+
+                <!-- <div class="contact-method">
+                    <div class="contact-method-icon">🕐</div>
+                    <h4>Office Hours</h4>
+                    <p>Mon–Fri, 8am–5pm EAT</p>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Location -->
+    <section class="office-location">
+        <div class="container">
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Visit Us</h3>
+                    <p><strong>Zurit Consulting</strong></p>
+                    <p>Zuidier Complex, Off Mbagathi Hospital Road, Nairobi, Kenya</p>
+                    <p style="margin-top: 1.5rem; font-size: 1rem; color: #718096;">
+                        We operate with a flexible office model. Schedule an appointment for in-person meetings.
+                    </p>
+                </div>
+                <div class="map-placeholder">
+                    📍
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book a Meeting -->
+    <section class="book-meeting" id="book">
+        <div class="container">
+            <h2 class="section-title">Book a Meeting With Us</h2>
+            <p class="section-subtitle">Schedule a session at your convenience</p>
+
+            <div class="booking-options">
+                <div class="booking-card">
+                    <h4>Training Consultation</h4>
+                    <p>Get guidance on which program fits your goals and schedule a discovery call.</p>
+                    <a href="#training-booking" class="btn btn-primary">Book Training Call</a>
+                </div>
+
+                <div class="booking-card">
+                    <h4>Advisory Consultation</h4>
+                    <p>Discuss corporate trusteeship, deal advisory, or institutional solutions.</p>
+                    <a href="#advisory-booking" class="btn btn-primary">Book Advisory Call</a>
+                </div>
+
+                <div class="booking-card">
+                    <h4>Meet With Elizabeth</h4>
+                    <p>Schedule a premium consultation with Elizabeth Nkukuu, CFA.</p>
+                    <a href="#elizabeth-booking" class="btn btn-secondary">Book With Elizabeth</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers to common questions</p>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How do I join a program?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Browse our Programs & Training page, select your desired program, and click "Enroll Now." You can also contact our training team for personalized guidance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What is the cost of advisory services?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Advisory pricing is customized based on your needs, scope, and engagement duration. Book a consultation to receive a tailored proposal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do you offer virtual trainings?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes! Many of our programs are offered virtually, including the Prosperity Masterclass. We also offer hybrid and offsite options for certain programs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How can I get the training calendar?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Download our complete 2026 Training Calendar from the Programs & Training page. Enter your email to receive the PDF instantly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Can Zurit customize training for my organization?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Absolutely! We design in-house workshops for corporates, SACCOs, and institutions. Submit a partnership request and we'll create a custom proposal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do you work with international institutions?</h4>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes! While we're based in Kenya, we work with institutions across Africa and internationally. Virtual delivery makes distance no barrier.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="social-media">
+        <div class="container">
+            <h2 class="section-title">Connect With Us Online</h2>
+            <p class="section-subtitle">Follow us for daily financial insights and tips</p>
+
+            <div class="social-icons">
+                <a href="#youtube" class="social-icon" title="YouTube">▶️</a>
+                <a href="#linkedin" class="social-icon" title="LinkedIn">💼</a>
+                <a href="#instagram" class="social-icon" title="Instagram">📷</a>
+                <a href="#facebook" class="social-icon" title="Facebook">👥</a>
+                <a href="#whatsapp" class="social-icon" title="WhatsApp">💬</a>
+                <a href="#tiktok" class="social-icon" title="TikTok">🎵</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Start Your Prosperity Journey?</h2>
+            <div class="final-ctas">
+                <a href="programs-training.html" class="btn btn-white btn-lg">Explore Programs</a>
+                <a href="advisory.html" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Book Advisory Session</a>
+                <a href="learning-hub.html#join" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Join Prosperity Circle</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/zurit-light.svg" alt="Zurit Logo">
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="programs-training.html">Programs</a></li>
+                        <li><a href="advisory.html">Advisory</a></li>
+                        <li><a href="learning-hub.html">Learning Hub</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254759092412" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        💬
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const formData = {
+                name: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                inquiryType: document.getElementById('inquiry-type').value,
+                message: document.getElementById('message').value,
+                contactMethod: document.getElementById('contact-method').value
+            };
+
+            // Show success message
+            successMessage.classList.add('show');
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // Here you would integrate with your backend/email service
+            console.log('Form submitted:', formData);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+
+        // Booking Card Interactions
+        document.querySelectorAll('.booking-card a').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const bookingType = this.textContent;
+                alert(`Opening booking calendar for: ${bookingType}\n\nIn production, this would open your Calendly or booking system.`);
+            });
+        });
+    </script>
+</body>
+</html>

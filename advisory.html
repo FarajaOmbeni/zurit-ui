@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advisory Services - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-svg:hover {
+            opacity: 0.6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(118, 57, 194, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #ff4547;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--dark-gray) 0%, #1a1a1a 100%);
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            margin: 0 auto 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Overview Section */
+        .overview-section {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            border-color: var(--zurit-purple);
+            box-shadow: 0 10px 40px rgba(118, 57, 194, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .pillar-card p {
+            color: #4a5568;
+        }
+
+        /* Detailed Pillar Sections */
+        .pillar-detail {
+            padding: 5rem 1.5rem;
+        }
+
+        .pillar-detail:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .detail-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--zurit-purple);
+        }
+
+        .detail-subheading {
+            font-size: 1.25rem;
+            color: #2d3748;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .pain-points {
+            background: rgba(255, 91, 93, 0.1);
+            border-left: 4px solid var(--prosper-coral);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pain-points h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: var(--prosper-coral);
+        }
+
+        .pain-points ul {
+            list-style: none;
+        }
+
+        .pain-points li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #2d3748;
+        }
+
+        .pain-points li:before {
+            content: "×";
+            position: absolute;
+            left: 0;
+            color: var(--prosper-coral);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .solutions-box {
+            background: rgba(118, 57, 194, 0.05);
+            border-left: 4px solid var(--zurit-purple);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .solutions-box h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .solutions-box ul {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .solutions-box li {
+            padding-left: 1.5rem;
+            position: relative;
+            color: #2d3748;
+        }
+
+        .solutions-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--zurit-purple);
+            font-weight: 700;
+        }
+
+        .outcome-badge {
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .outcome-badge h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .outcome-badge p {
+            opacity: 0.95;
+            font-size: 1.125rem;
+        }
+
+        .detail-visual {
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            border-radius: 1rem;
+            padding: 2px;
+            height: 400px;
+        }
+
+        .detail-visual-inner {
+            background: var(--white);
+            border-radius: 0.9rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .visual-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .visual-label {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--zurit-purple);
+        }
+
+        /* Ideal For Tags */
+        .ideal-for {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .ideal-tag {
+            background: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--zurit-purple);
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            padding: 5rem 1.5rem;
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .dashboard-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .dashboard-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dashboard-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            opacity: 0.9;
+            font-size: 0.875rem;
+        }
+
+        /* Case Studies */
+        .case-studies {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .case-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--zurit-purple);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .case-label {
+            display: inline-block;
+            background: var(--zurit-purple);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .case-quote {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .case-attribution {
+            font-weight: 600;
+            color: var(--zurit-purple);
+            font-size: 0.875rem;
+        }
+
+        /* Partner Logos */
+        .partners-section {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .partner-logo {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            font-weight: 700;
+            color: var(--zurit-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Micro Conversions */
+        .micro-conversions {
+            padding: 4rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .micro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .micro-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .micro-card:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .micro-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .micro-card h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .final-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .btn-white:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Sticky CTA Button */
+        .sticky-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+        }
+
+        .sticky-cta.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sticky-cta button {
+            padding: 1rem 2rem;
+            background: var(--prosper-coral);
+            color: var(--white);
+            border: none;
+            border-radius: 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 91, 93, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .sticky-cta button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(255, 91, 93, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-visual {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title,
+            .detail-content h2,
+            .dashboard-section h2,
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .pillars-grid,
+            .case-grid,
+            .micro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sticky-cta {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .sticky-cta button {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="book-consultation.html" class="btn btn-primary">Book Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="book-consultation.html" class="btn btn-primary">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Trusted Advisory for Better Governance, Stronger Portfolios, and Sustainable Wealth.</h1>
+                <p>We empower boards, trustees, SACCOs, founders, and families with the structures, oversight, and investment strategies needed to protect assets and accelerate long-term prosperity.</p>
+                <div class="hero-ctas">
+                    <a href="#book" class="btn btn-primary btn-lg">Book Advisory Consultation</a>
+                    <a href="#brochure" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Download Advisory Brochure</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview-section">
+        <div class="container">
+            <h2 class="section-title">Advisory Built on Expertise, Integrity, and Impact</h2>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">⚖️</div>
+                    <h3>Corporate Trusteeship</h3>
+                    <p>Strengthen governance, oversight, and regulatory compliance.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon">💼</div>
+                    <h3>Deal Advisory & Capital Strategy</h3>
+                    <p>Investment structuring, fundraising support, valuation and financial modelling.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon">👥</div>
+                    <h3>Chama Investment Solution (CIS)</h3>
+                    <p>Professionalize savings groups with governance frameworks and investment policies.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon">🛡️</div>
+                    <h3>Trustees Investment Solution (TIS)</h3>
+                    <p>Equip trustees and investment committees with tools to interrogate portfolios and protect member funds.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#book" class="btn btn-primary btn-lg">Talk to an Advisor</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillar 1: Corporate Trusteeship -->
+    <section class="pillar-detail">
+        <div class="container">
+            <div class="detail-grid">
+                <div class="detail-content">
+                    <h2>Corporate Trusteeship</h2>
+                    <p class="detail-subheading">Independent oversight that builds confidence, protects assets, and enhances member outcomes.</p>
+
+                    <div class="pain-points">
+                        <h4>Common Challenges:</h4>
+                        <ul>
+                            <li>Lack of governance structure</li>
+                            <li>Weak oversight on investment managers</li>
+                            <li>Portfolio underperformance</li>
+                            <li>Compliance and reporting struggles</li>
+                        </ul>
+                    </div>
+
+                    <div class="solutions-box">
+                        <h4>Our Solution Includes:</h4>
+                        <ul>
+                            <li>Governance frameworks</li>
+                            <li>Investment policy development</li>
+                            <li>Independent oversight and reporting</li>
+                            <li>Risk analysis & mandate compliance</li>
+                            <li>Board/IC coaching</li>
+                        </ul>
+                    </div>
+
+                    <div class="outcome-badge">
+                        <h4>Outcome Promise:</h4>
+                        <p>Make better decisions, reduce risk, protect members, and strengthen institutional trust.</p>
+                    </div>
+
+                    <a href="#request" class="btn btn-primary btn-lg">Request Trusteeship Proposal</a>
+                </div>
+
+                <div class="detail-visual">
+                    <div class="detail-visual-inner">
+                        <div class="visual-icon">⚖️</div>
+                        <p class="visual-label">Corporate Trusteeship</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillar 2: Deal Advisory & Capital Strategy -->
+    <section class="pillar-detail">
+        <div class="container">
+            <div class="detail-grid">
+                <div class="detail-visual">
+                    <div class="detail-visual-inner">
+                        <div class="visual-icon">💼</div>
+                        <p class="visual-label">Deal Advisory</p>
+                    </div>
+                </div>
+
+                <div class="detail-content">
+                    <h2>Deal Advisory & Capital Strategy</h2>
+                    <p class="detail-subheading">Prepare, structure, and scale your business or investment with confidence.</p>
+
+                    <div class="ideal-for">
+                        <span class="ideal-tag">Founders</span>
+                        <span class="ideal-tag">SMEs</span>
+                        <span class="ideal-tag">Investors</span>
+                        <span class="ideal-tag">Family Businesses</span>
+                    </div>
+
+                    <div class="solutions-box">
+                        <h4>Services:</h4>
+                        <ul>
+                            <li>Capital raising strategy</li>
+                            <li>Financial modelling and valuation</li>
+                            <li>Investor readiness</li>
+                            <li>Transaction structuring</li>
+                            <li>Due diligence support</li>
+                            <li>Business growth advisory</li>
+                        </ul>
+                    </div>
+
+                    <div class="outcome-badge">
+                        <h4>Outcome Promise:</h4>
+                        <p>Make informed investment decisions, raise capital effectively, and build investor-ready structures.</p>
+                    </div>
+
+                    <a href="#capital" class="btn btn-secondary btn-lg">Book Capital Advisory Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillar 3: Chama Investment Solution (CIS) -->
+    <section class="pillar-detail">
+        <div class="container">
+            <div class="detail-grid">
+                <div class="detail-content">
+                    <h2>Chama Investment Solution (CIS)</h2>
+                    <p class="detail-subheading">Transform your chama into a structured wealth-building institution.</p>
+
+                    <div class="pain-points">
+                        <h4>Problem Context:</h4>
+                        <ul>
+                            <li>Lack of transparency</li>
+                            <li>No investment strategy</li>
+                            <li>Conflict and trust breakdown</li>
+                            <li>Funds mismanagement</li>
+                        </ul>
+                    </div>
+
+                    <div class="solutions-box">
+                        <h4>Our Solution:</h4>
+                        <ul>
+                            <li>Governance setup</li>
+                            <li>Investment policy</li>
+                            <li>Accountability tools</li>
+                            <li>Training on investment basics</li>
+                        </ul>
+                    </div>
+
+                    <div class="outcome-badge">
+                        <h4>Outcome Promise:</h4>
+                        <p>A disciplined, high-trust, growth-focused savings group.</p>
+                    </div>
+
+                    <a href="#cis" class="btn btn-primary btn-lg">Explore CIS</a>
+                </div>
+
+                <div class="detail-visual">
+                    <div class="detail-visual-inner">
+                        <div class="visual-icon">👥</div>
+                        <p class="visual-label">Chama Investment Solution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillar 4: Trustees Investment Solution (TIS) -->
+    <section class="pillar-detail">
+        <div class="container">
+            <div class="detail-grid">
+                <div class="detail-visual">
+                    <div class="detail-visual-inner">
+                        <div class="visual-icon">🛡️</div>
+                        <p class="visual-label">Trustees Investment Solution</p>
+                    </div>
+                </div>
+
+                <div class="detail-content">
+                    <h2>Trustees Investment Solution (TIS)</h2>
+                    <p class="detail-subheading">Empower your trustees with the clarity, confidence, and tools to oversee complex portfolios.</p>
+
+                    <div class="ideal-for">
+                        <span class="ideal-tag">Pension Trustees</span>
+                        <span class="ideal-tag">Investment Committees</span>
+                        <span class="ideal-tag">Unit Trust Boards</span>
+                        <span class="ideal-tag">SACCO Boards</span>
+                    </div>
+
+                    <div class="solutions-box">
+                        <h4>What TIS Provides:</h4>
+                        <ul>
+                            <li>Portfolio interrogation skills</li>
+                            <li>Risk management dashboards</li>
+                            <li>IPS creation & compliance</li>
+                            <li>Clarified decision frameworks</li>
+                            <li>Annual oversight programs</li>
+                        </ul>
+                    </div>
+
+                    <div class="outcome-badge">
+                        <h4>Outcome Promise:</h4>
+                        <p>Confident trustees. Stronger returns. Lower risk. Better governance.</p>
+                    </div>
+
+                    <a href="#tis" class="btn btn-primary btn-lg">Book TIS Briefing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prosperity Dashboard -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-content">
+                <h2>The Prosperity Dashboard. Clear, Real-Time Financial Visibility</h2>
+                <p style="font-size: 1.25rem; margin-bottom: 3rem;">Financial clarity for individuals AND institutions.</p>
+
+                <div class="dashboard-features">
+                    <div class="feature-item">
+                        <h4>Net Worth Tracking</h4>
+                        <p>Monitor total assets and liabilities</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Portfolio Analysis</h4>
+                        <p>Deep-dive investment performance</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Goal Tracking</h4>
+                        <p>Stay on course toward targets</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>Debt & Cashflow Visibility</h4>
+                        <p>Complete financial transparency</p>
+                    </div>
+                </div>
+
+                <a href="#dashboard" class="btn btn-white btn-lg">Sign up for the Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies">
+        <div class="container">
+            <h2 class="section-title">See How We've Transformed Institutions and Businesses</h2>
+            <p class="section-subtitle">Real outcomes from real clients</p>
+
+            <div class="case-grid">
+                <div class="case-card">
+                    <span class="case-label">TRUSTEESHIP</span>
+                    <p class="case-quote">"Zurit redesigned our IPS and board oversight structure — reducing risk exposures and giving members full confidence."</p>
+                    <p class="case-attribution">— Pension Scheme, Public Sector</p>
+                </div>
+
+                <div class="case-card">
+                    <span class="case-label">DEAL ADVISORY</span>
+                    <p class="case-quote">"We became investor-ready, improved our margins by 28%, and secured our first round of funding."</p>
+                    <p class="case-attribution">— SME Founder, Nairobi</p>
+                </div>
+
+                <div class="case-card">
+                    <span class="case-label">CHAMA REFORM</span>
+                    <p class="case-quote">"Our chama finally has structure, transparency, and an investment strategy that protects members."</p>
+                    <p class="case-attribution">— Chama Chairperson, Nakuru</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#cases" class="btn btn-outline btn-lg">View More Case Studies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Logos -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">Trusted by Leading Institutions</h2>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">IHRM</div>
+                <div class="partner-logo">ICPAK</div>
+                <div class="partner-logo">ICIFA</div>
+                <div class="partner-logo">SACCOs</div>
+                <div class="partner-logo">Banks</div>
+                <div class="partner-logo">Parastatals</div>
+                <div class="partner-logo">Family Offices</div>
+                <div class="partner-logo">Universities</div>
+                <div class="partner-logo">NGOs</div>
+                <div class="partner-logo">Financial Institutions</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Micro Conversions -->
+    <section class="micro-conversions">
+        <div class="container">
+            <h2 class="section-title">Free Resources</h2>
+            <p class="section-subtitle">Download valuable tools and templates</p>
+
+            <div class="micro-grid">
+                <div class="micro-card">
+                    <div class="micro-icon">📄</div>
+                    <h4>Investment Policy Template</h4>
+                    <p>Downloadable IPS framework</p>
+                    <a href="#template" class="btn btn-outline" style="margin-top: 1rem;">Download</a>
+                </div>
+
+                <div class="micro-card">
+                    <div class="micro-icon">📊</div>
+                    <h4>Board Oversight Dashboard</h4>
+                    <p>Sample governance dashboard</p>
+                    <a href="#dashboard-sample" class="btn btn-outline" style="margin-top: 1rem;">Get Sample</a>
+                </div>
+
+                <div class="micro-card">
+                    <div class="micro-icon">📚</div>
+                    <h4>Case Study PDF</h4>
+                    <p>Detailed success stories</p>
+                    <a href="#pdf" class="btn btn-outline" style="margin-top: 1rem;">Request PDF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Strengthen Your Financial Governance and Strategy?</h2>
+            <p>We'll guide your team, board, or business with trusted expertise and proven tools.</p>
+            <div class="final-ctas">
+                <a href="#book" class="btn btn-white btn-lg">Book Consultation</a>
+                <a href="#portfolio" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Download Advisory Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/zurit-light.svg" alt="Zurit Logo">
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="programs-training.html">Programs</a></li>
+                        <li><a href="advisory.html">Advisory</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <button onclick="window.location.href='#book'">Book Consultation</button>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        const stickyCta = document.getElementById('sticky-cta');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Show sticky CTA after scrolling down
+            if (window.scrollY > 800) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+
+        // Resource Download Tracking
+        document.querySelectorAll('.micro-card .btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const resourceName = this.closest('.micro-card').querySelector('h4').textContent;
+                    
+                    // Show email gate
+                    const email = prompt(`Enter your email to download ${resourceName}:`);
+                    
+                    if (email && email.includes('@')) {
+                        alert(`Thank you! ${resourceName} will be sent to ${email}`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Zurit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zurit-purple: #7639C2;
+            --prosper-coral: #FF5B5D;
+            --dark-gray: #2E2E2E;
+            --medium-gray: #6B6B6B;
+            --light-gray: #F5F3F7;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Zilla Slab', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 120px;
+            height: auto;
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-svg:hover {
+            opacity: 0.6;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--zurit-purple);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #5f2d9d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #ff4547;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--zurit-purple);
+            color: var(--zurit-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            padding: 8rem 1.5rem 5rem;
+            background: linear-gradient(135deg, var(--zurit-purple) 0%, #5f2d9d 100%);
+            color: var(--white);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--zurit-purple);
+        }
+
+        .btn-white:hover {
+            background: var(--light-gray);
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            border-radius: 1rem;
+            padding: 2px;
+        }
+
+        .hero-image-inner {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 0.9rem;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* Purpose Statement */
+        .purpose-section {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .purpose-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .purpose-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--zurit-purple);
+        }
+
+        .purpose-content p {
+            font-size: 1.25rem;
+            color: #2d3748;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Mission Vision Values */
+        .mvv-section {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .mvv-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .mvv-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .mvv-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mvv-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--zurit-purple);
+        }
+
+        .mvv-card p {
+            color: #4a5568;
+            font-size: 1.125rem;
+        }
+
+        .value-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .value-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #2d3748;
+        }
+
+        .value-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--prosper-coral);
+            font-weight: 700;
+        }
+
+        /* Founder Section */
+        .founder-section {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .founder-image {
+            position: sticky;
+            top: 6rem;
+        }
+
+        .founder-portrait {
+            background: linear-gradient(135deg, var(--zurit-purple), var(--prosper-coral));
+            border-radius: 1rem;
+            padding: 2px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .founder-portrait-inner {
+            background: var(--white);
+            border-radius: 0.9rem;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--zurit-purple);
+        }
+
+        .founder-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--zurit-purple);
+        }
+
+        .founder-narrative {
+            font-size: 1.125rem;
+            color: #2d3748;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .credential-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 0.5rem;
+        }
+
+        .credential-icon {
+            color: var(--zurit-purple);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .credential-text {
+            color: #2d3748;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .story-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--zurit-purple);
+        }
+
+        .story-narrative {
+            font-size: 1.25rem;
+            color: #2d3748;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* What We Do */
+        .what-we-do {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .pillar-card {
+            background: var(--light-gray);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(118, 57, 194, 0.2);
+        }
+
+        .pillar-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--zurit-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .pillar-card:hover .pillar-number {
+            background: var(--prosper-coral);
+            color: var(--white);
+        }
+
+        .pillar-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card p {
+            color: #4a5568;
+        }
+
+        .pillar-card:hover p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Who We Serve */
+        .who-we-serve {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .audience-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .audience-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--zurit-purple);
+        }
+
+        .audience-card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 1.5rem;
+            background: var(--zurit-purple);
+            color: var(--white);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .impact-metric {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .metric-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--prosper-coral);
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .impact-testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .impact-testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--prosper-coral);
+        }
+
+        .testimonial-quote {
+            font-size: 1.125rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            padding: 5rem 1.5rem;
+            background: var(--white);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .partner-logo {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            font-weight: 700;
+            color: var(--zurit-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            background: var(--zurit-purple);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Promise Section */
+        .promise-section {
+            padding: 5rem 1.5rem;
+            background: var(--light-gray);
+        }
+
+        .promise-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .promise-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .promise-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .promise-icon {
+            color: var(--prosper-coral);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .promise-text {
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--prosper-coral), var(--zurit-purple));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-grid,
+            .founder-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .founder-image {
+                position: relative;
+                top: 0;
+            }
+
+            .credentials-grid,
+            .promise-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1,
+            .section-title,
+            .purpose-content h2,
+            .story-content h2,
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+
+            .founder-content h2 {
+                font-size: 1.75rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/zurit-logo.svg" alt="Zurit Logo">
+                </a>
+
+                <nav id="desktop-nav">
+                    <a href="index.html">Who We Help</a>
+                    <a href="programs-training.html">Programs & Training</a>
+                    <a href="advisory.html">Advisory</a>
+                    <a href="learning-hub.html">Learning Hub</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+                </nav>
+
+                <button class="mobile-menu-toggle" id="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="index.html">Who We Help</a>
+                <a href="programs-training.html">Programs & Training</a>
+                <a href="advisory.html">Advisory</a>
+                <a href="learning-hub.html">Learning Hub</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signin.html">Sign In</a>
+                <a href="enroll.html" class="btn btn-primary">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>We Help People and Institutions Build Prosperity With Clarity and Confidence</h1>
+                    <p>Zurit Consulting is a financial education and advisory firm founded by Elizabeth Nkukuu, CFA dedicated to transforming how individuals, SMEs, SACCOs, trustees, and institutions make financial decisions.</p>
+                    <div class="hero-ctas">
+                        <a href="programs-training.html" class="btn btn-white btn-lg">Explore Our Programs</a>
+                        <a href="#founder" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Meet the Founder</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-inner">
+                        👤
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purpose Statement -->
+    <section class="purpose-section">
+        <div class="container">
+            <div class="purpose-content">
+                <h2>Making Financial Prosperity a Norm, Not a Privilege</h2>
+                <p>For too long, financial knowledge has been complicated, intimidating, or inaccessible. Zurit exists to change that.</p>
+                <p>We simplify finance, empower decision-makers, and equip people with the tools and mindset to achieve sustainable financial well-being at home, in business, and within institutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Vision Values -->
+    <section class="mvv-section">
+        <div class="container">
+            <div class="mvv-grid">
+                <div class="mvv-card">
+                    <div class="mvv-icon">🎯</div>
+                    <h3>Mission</h3>
+                    <p>Deliver simple, efficient financial trainings and advisory solutions that help people and institutions thrive.</p>
+                </div>
+
+                <div class="mvv-card">
+                    <div class="mvv-icon">🌍</div>
+                    <h3>Vision</h3>
+                    <p>A continent where financial prosperity is a norm.</p>
+                </div>
+
+                <div class="mvv-card">
+                    <div class="mvv-icon">⭐</div>
+                    <h3>Values</h3>
+                    <ul class="value-list">
+                        <li><strong>Excellence</strong> – We aim higher, always.</li>
+                        <li><strong>Innovation</strong> – We simplify complexity.</li>
+                        <li><strong>Collaboration</strong> – We grow together.</li>
+                        <li><strong>Accountability</strong> – We do what we say.</li>
+                        <li><strong>Impact</strong> – Every solution must help someone thrive.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Founder -->
+    <section class="founder-section" id="founder">
+        <div class="container">
+            <div class="founder-grid">
+                <div class="founder-image">
+                    <div class="founder-portrait">
+                        <div class="founder-portrait-inner">
+                            👩‍💼
+                        </div>
+                    </div>
+                </div>
+
+                <div class="founder-content">
+                    <h2>Meet Elizabeth Nkukuu, CFA. Founder & Chief Prosperity Coach</h2>
+                    <p class="founder-narrative">
+                        Elizabeth Nkukuu is one of East Africa's leading investment professionals, with extensive experience in investment management, corporate finance, advisory, governance, product development, and capital markets.
+                    </p>
+                    <p class="founder-narrative">
+                        After two decades working across top financial institutions, she founded Zurit Consulting to close the prosperity gap and empower people with the financial clarity that transforms lives and institutions.
+                    </p>
+
+                    <div class="credentials-grid">
+                        <div class="credential-item">
+                            <div class="credential-icon">🎓</div>
+                            <div class="credential-text">Chartered Financial Analyst (CFA)</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">📅</div>
+                            <div class="credential-text">20+ years in finance & investment</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">💼</div>
+                            <div class="credential-text">Former Chief Investment Officer & corporate leader</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">⚖️</div>
+                            <div class="credential-text">Board experience in pensions, SACCOs, and investment committees</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">👥</div>
+                            <div class="credential-text">Trained 10,000+ professionals</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">🏢</div>
+                            <div class="credential-text">Advisory to startups, SMEs & large institutions</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">📊</div>
+                            <div class="credential-text">Creator of the Prosperity Dashboard</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">🎙️</div>
+                            <div class="credential-text">Host of Zurit Money Talks with Elizabeth Nkukuu</div>
+                        </div>
+                    </div>
+
+                    <a href="learning-hub.html#talks" class="btn btn-primary btn-lg">Watch Elizabeth's Talks</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <h2>Born From Experience. Built For Impact.</h2>
+                <p class="story-narrative">
+                    Zurit was founded to solve a real problem: people were earning money but not building prosperity.
+                </p>
+                <p class="story-narrative">
+                    Institutions were managing billions but lacking governance clarity. Chamas were saving but not investing. Professionals were working hard but stuck financially.
+                </p>
+                <p class="story-narrative">
+                    Elizabeth saw the gap first-hand, and knew prosperity could be taught in a simple, structured way.
+                </p>
+                <p class="story-narrative">
+                    Zurit was created to bridge this gap through practical education, strategic advisory, and tools that bring financial clarity to every income level and institutional size.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="what-we-do">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <p class="section-subtitle">Three clear pillars that drive prosperity</p>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-number">1</div>
+                    <h3>Prosperity Programs</h3>
+                    <p>Financial education for individuals, SMEs, and institutions. Masterclasses, workshops, offsites, and continuous learning.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-number">2</div>
+                    <h3>Advisory Solutions</h3>
+                    <p>Governance, trusteeship, deal advisory, capital strategy, investment policies, and specialty solutions for SACCOs and chamas.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-number">3</div>
+                    <h3>Prosperity Tools</h3>
+                    <p>Dashboards, templates, checklists, and automated systems that make financial clarity easy and actionable.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="programs-training.html" class="btn btn-primary btn-lg">Explore Our Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Serve -->
+    <section class="who-we-serve">
+        <div class="container">
+            <h2 class="section-title">Designed for Real People and Real Institutions</h2>
+            <p class="section-subtitle">We serve diverse audiences with tailored solutions</p>
+
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-icon">👤</div>
+                    <h4>Individuals & Families</h4>
+                    <p>Budgeting, investing, debt management, wealth planning</p>
+                </div>
+
+                <div class="audience-card">
+                    <div class="audience-icon">🚀</div>
+                    <h4>SMEs & Founders</h4>
+                    <p>Business finance, growth strategies, capital readiness</p>
+                </div>
+
+                <div class="audience-card">
+                    <div class="audience-icon">⚖️</div>
+                    <h4>Trustees & Boards</h4>
+                    <p>Oversight, portfolio interrogation, compliance</p>
+                </div>
+
+                <div class="audience-card">
+                    <div class="audience-icon">🏢</div>
+                    <h4>Institutions</h4>
+                    <p>Strategic advisory, training, structured programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="section-title">The Numbers Tell Our Story</h2>
+
+            <div class="impact-grid">
+                <div class="impact-metric">
+                    <div class="metric-number">2,000+</div>
+                    <div class="metric-label">Learners Trained</div>
+                </div>
+
+                <div class="impact-metric">
+                    <div class="metric-number">50+</div>
+                    <div class="metric-label">Institutions Empowered</div>
+                </div>
+
+                <div class="impact-metric">
+                    <div class="metric-number">300+</div>
+                    <div class="metric-label">Chamas & SACCOs Supported</div>
+                </div>
+
+                <div class="impact-metric">
+                    <div class="metric-number">18+</div>
+                    <div class="metric-label">Years Investment Experience</div>
+                </div>
+
+                <div class="impact-metric">
+                    <div class="metric-number">100s</div>
+                    <div class="metric-label">Advisory Journeys Completed</div>
+                </div>
+            </div>
+
+            <div class="impact-testimonials">
+                <div class="impact-testimonial">
+                    <p class="testimonial-quote">"Life-changing clarity. I tripled my savings rate in 6 months."</p>
+                    <p class="testimonial-author">— Professional, Nairobi</p>
+                </div>
+
+                <div class="impact-testimonial">
+                    <p class="testimonial-quote">"Our board finally understands our portfolio."</p>
+                    <p class="testimonial-author">— Pension Trustee</p>
+                </div>
+
+                <div class="impact-testimonial">
+                    <p class="testimonial-quote">"Zurit gave us the structure we desperately needed."</p>
+                    <p class="testimonial-author">— SACCO Chairperson</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">Our Partners & Affiliations</h2>
+            <p class="section-subtitle">Trusted by leading institutions across Kenya and beyond</p>
+
+            <div class="partners-grid">
+                <div class="partner-logo">ICIFA</div>
+                <div class="partner-logo">ICPAK</div>
+                <div class="partner-logo">IHRM</div>
+                <div class="partner-logo">SACCOs</div>
+                <div class="partner-logo">Corporates</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="promise-section">
+        <div class="container">
+            <div class="promise-content">
+                <h2 class="section-title">The Zurit Promise</h2>
+                <p class="section-subtitle">What you can expect from us</p>
+
+                <div class="promise-list">
+                    <div class="promise-item">
+                        <div class="promise-icon">✓</div>
+                        <div class="promise-text">Simple, practical financial education</div>
+                    </div>
+
+                    <div class="promise-item">
+                        <div class="promise-icon">✓</div>
+                        <div class="promise-text">Honest, expert advisory</div>
+                    </div>
+
+                    <div class="promise-item">
+                        <div class="promise-icon">✓</div>
+                        <div class="promise-text">Actionable tools and frameworks</div>
+                    </div>
+
+                    <div class="promise-item">
+                        <div class="promise-icon">✓</div>
+                        <div class="promise-text">Proven methodologies that work</div>
+                    </div>
+
+                    <div class="promise-item">
+                        <div class="promise-icon">✓</div>
+                        <div class="promise-text">Human, empathetic guidance</div>
+                    </div>
+
+                    <div class="promise-item">
+                        <div class="promise-icon">✓</div>
+                        <div class="promise-text">A partner invested in your success</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Build Prosperity?</h2>
+            <div class="final-ctas">
+                <a href="programs-training.html" class="btn btn-white btn-lg">Explore Programs</a>
+                <a href="advisory.html" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Book Advisory Session</a>
+                <a href="learning-hub.html#join" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Join the Prosperity Circle</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="images/zurit-light.svg" alt="Zurit Logo">
+                    </a>
+                    <p>Get good with money</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="who-we-help.html">Who We Help</a></li>
+                        <li><a href="programs-training.html">Programs</a></li>
+                        <li><a href="advisory.html">Advisory</a></li>
+                        <li><a href="learning-hub.html">Learning Hub</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 0759 092412</li>
+                        <li>✉️ info@zuritconsulting.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zurit Consulting. All rights reserved. | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
